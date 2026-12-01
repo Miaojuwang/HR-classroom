@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人力資源管理｜課程教學網站</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F3F6F9;--card:#fff;--ink:#12283D;--mut:#5A6B7C;--line:#D5DDE5;--ac:#0B7F7A;--ac2:#B97A00;--acbg:#DDF1EF;--on:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A26;--card:#162636;--ink:#E7EEF5;--mut:#9DB0C2;--line:#2A3E52;--ac:#4FD1C5;--ac2:#F2B84B;--acbg:#173A3C;--on:#06201F}}
+:root[data-theme="dark"]{--bg:#0E1A26;--card:#162636;--ink:#E7EEF5;--mut:#9DB0C2;--line:#2A3E52;--ac:#4FD1C5;--ac2:#F2B84B;--acbg:#173A3C;--on:#06201F}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.65}
+header{padding:26px 20px 8px;max-width:1000px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);margin:0 0 4px;line-height:1.25}
+h2{font-size:24px;margin:0 0 6px}h3{font-size:18px;margin:14px 0 4px}
+.sub,.mut{color:var(--mut)}.mut{font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:0 auto;padding:10px 20px}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+main{max-width:1000px;margin:0 auto;padding:20px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.grid .card{margin:0}
+.btn,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.btn{background:var(--ac);color:var(--on);border-color:var(--ac);cursor:pointer;font-weight:700;text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500}
+[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+textarea{width:100%;min-height:110px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500}
+tr.hl td{background:var(--acbg)}tr.ex td{font-weight:700}
+.big{font-size:38px;font-weight:700;color:var(--ac);line-height:1.2}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}.row label{flex:0 0 110px}.row input[type=range]{flex:1;min-width:140px}
+.warn{border-left:4px solid var(--ac2);padding-left:12px;color:var(--mut)}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0}.bar span{display:flex;align-items:center;justify-content:center;color:var(--on);font-size:13px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--acbg);color:var(--ac);font-size:13px;margin:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stage{font-size:clamp(34px,8vw,64px);font-weight:700;text-align:center;padding:26px 8px;color:var(--ac);min-height:1.4em}
+ul{padding-left:1.2em;margin:6px 0}
+</style></head><body>
+<header><h1 id="ttl"></h1><p class="sub" id="meta"></p></header>
+<nav><div id="tabs" role="tablist"></div></nav>
+<main>
+<section id="s-home"></section>
+<section id="s-intro"></section>
+<section id="s-sched"></section>
+<section id="s-case"></section>
+<section id="s-final"></section>
+<section id="s-draw"></section>
+</main>
+<script>
+/* ===== 每學年只需修改這份設定 ===== */
+const CFG={
+term:"115-1",year:2026,title:"人力資源管理",en:"Human Resource Management",teacher:"王妙如 博士",time:"每週二 09:10–12:00",email:"mjwang@fcu.edu.tw",
+ta:"企管碩一 涂于萱（Yuxuantu764@gmail.com）",book:"方世榮，2022，現代人力資源管理（Dessler／Human Resource Management 16e），台北：華泰。",
+goal:"涵蓋人力資源管理所有功能，使學生在踏入職場前具備招募、任用、發展、訓練、激勵、績效評估及勞資關係等知識與應用能力，並透過個案發想與討論，有效分析並解決人力資源管理個案。",
+method:["課堂講授搭配案例討論","章末個案應用討論：不定時分組或個人課堂活動，列入平時成績","個人作業列入平時成績"],
+grading:[["期中考",20,"範圍依教材與進度（含章節個案應用）"],["章末個案應用",20,"4 人一組，每組 20 分鐘內；含章末應用個案、本書個案、HR 實務個案與上週人資新聞"],["期末競賽",25,"選訓用留七關方案發表；教師評比 70%、學生互評 30%"],["出席",15,"依請假與缺席規則扣分"],["課堂活動與參與",20,"分組個案討論、學習回饋；課堂參與與問答加分"]],
+rules:["上課：教材請於上課前預習，上課將不定時抽問。","出席：除病假外，其餘假別須事前請假，未事前請假視同曠課。曠課每次扣總成績 3 分；事假每次扣 2 分；其餘假別每次扣 1 分；超過 4 次點名不到，扣除全部出席成績 15 分。","點名唱名三次未回應，一律視為當週曠課，除非能提出確切證據，否則不予修改。","AI 協助之處須清楚註明，未註明經查屬實，該報告分數 50%。"],
+weeks:[["9/8","課程介紹：HR 如何創造組織價值",""],["9/15","工作設計：工作分析與人才規劃","第 1、2 組｜Ch3"],["9/22","選才 I：招募與雇主品牌","第 3、4 組｜Ch4"],["9/29","選才 II：測驗與甄選","第 5、6 組｜Ch5"],["10/6","選才 II：甄選與面談","第 7、8 組｜Ch6"],["10/13","案例工作坊（一）",""],["10/20","訓才：訓練、發展與學習移轉","第 9、10 組（順延）｜Ch7"],["10/27","案例工作坊（二）",""],["11/3","期中考（20%）","範圍 Ch1–7","ex"],["11/10","專題演講","陳燕瑜博士"],["11/17","補充教材學習單（10%）","","ex"],["11/24","訓才：訓練、發展與學習移轉","第 9、10 組｜Ch7"],["12/1","用才：績效管理與回饋","第 11、12 組｜Ch8"],["12/8","留才 I：職涯與留才／留才 II：薪酬與獎勵","第 13、14 組 Ch9；第 15 組 Ch11（個案三選一＋新聞）"],["12/15","職務設計發表（選訓留用）","第 1–8 組（每節 2、3、3 組）","ex"],["12/22","職務設計發表與頒獎","第 9–15 組（每節 3、3、1 組）；最後一節計分與頒獎","ex"],["12/29","自主學習週 I：實務專題","自主學習／學習單"],["1/5","自主學習週 II","自主學習"]],
+caseReq:{slides:[["1 張","決策問題與利害關係人"],["1 張","使用的 HR 概念"],["1–2 張","建議方案與理由（需列出問題與答案）"],["1 張","KPI 與風險"]],notes:["背景介紹以 5 分鐘為上限。","每位組員皆須發言；最後一頁列明分工與 AI 使用方式。","簡報於上課前一日 24:00 前上傳，逾期該週報告分數扣 50%。","報告當天繳交紙本投影片（一頁 2–4 張、雙面列印），未繳扣 20%。","報告組別未準時抵達扣 20%，未到之同學該次以 0 分計。","作業若有：A4 一頁內、單行行距 12 級字，頁首註明系級學號姓名，少於半頁不計分。"],news:["找上一週人資相關新聞（勞資糾紛、職場霸凌、裁員、解雇、EAP、福利等）","分享新聞本身（須提供來源）並提出組內見解","依序：新聞摘要 → 確認問題 → 利害關係人 → 方案分析 → 結論"]},
+gates:[["工作分析","JD＋JS（KSAO）"],["人事規劃與招募","招募金字塔、管道、預算"],["測驗與甄選","工作抽樣、SJT"],["結構化面談","STAR 題本、1/3/5 錨定"],["教育訓練","能力落差、90 天計畫"],["激勵與獎勵","薪酬組合、三情境試算"],["績效與留才","指標、回饋、留才措施"]],
+form:"https://forms.gle/MNchquNKbSyNTAJZ9",
+jobs:[["人資夥伴專員（HRBP Specialist）","非管理職","電腦及消費性電子製造業／半導體業","組織診斷、員工關係處理、部門招募與留才溝通"],["策略發展／幕僚企劃專員","非管理職","跨國大型企業／集團策略發展室","產業趨勢研究、併購與投資前期評估、高階主管決策支援簡報"],["客戶成功經理（CSM）","非管理職（客戶策略）","雲端服務與企業軟體業（B2B SaaS）","客戶維繫與續約率提升、產品導入顧問、跨部門問題協調"],["供應鏈／採購管理師","非管理職","電子零組件製造業／智慧製造","供應商開發與評鑑、成本分析、採購合約與存貨周轉管理"],["國貿／海外業務專員","非管理職","一般進出口貿易業／機械設備製造業","商業談判、展會推廣、客戶關係維護與合約條款控管"],["品牌行銷副理","中階管理職","美妝保養／精品零售業","品牌年度策略擬定、預算與行銷團隊領導、跨媒體資源整合"],["通路／門市儲備店副理","初階管理職","連鎖零售／量販／餐飲業","現場營運控管、排班與人員激勵、門市損益（P&L）理解"],["業務專案主任（B2B Account Lead）","初階管理職","智慧物流／國際物流倉儲業","企業大客戶開發、跨區域運營團隊專案協調、業績目標帶領"],["行銷企劃專員","非管理職","食品及民生消費品業（FMCG）","市場調查、產品定位策略、行銷活動執行與成效追蹤"],["客服中心主管","初階管理職","金融科技／叫車外送平台業","客服團隊績效管理、客訴爭端升級處理、服務流程改善與質檢"],["營運儲備幹部（門市督導儲備）","潛在管理職","連鎖餐飲與烘焙集團","多店營運稽核、SOP 推動、店經理輔導管理"],["企業永續／ESG 管理師","非管理職","傳統製造業／紡織成衣業／上市櫃永續辦公室","永續報告書編撰、ESG 指標追蹤、利害關係人溝通與法規對應"],["專案管理師（PM）","非管理職（專案領導）","軟體及網路相關業（SaaS、資訊服務）","時程與範疇管理、跨職能協調、敏捷開發流程溝通"],["營運分析師","非管理職","電子商務／數位平台服務業","商業數據分析、流程最佳化、KPI 儀表板設計"],["儲備幹部（MA）","潛在管理職","金融保險業（金控、銀行）","策略企劃、跨部門輪調適應力、商業敏銳度與領導潛能"]],
+slots:[["12/15","第 1 節",[1,2]],["12/15","第 2 節",[3,4,5]],["12/15","第 3 節",[6,7,8]],["12/22","第 1 節",[9,10,11]],["12/22","第 2 節",[12,13,14]],["12/22","第 3 節（第 15 組報告後計分與頒獎）",[15]]],
+roster:[["黃若萱","賴宜宣","鐘亮羽","王亭翔"],["施雅筑","黃韻宇","陳珈君","黃芷湉"],["李冠霏","陳紋玉","鄧清賢","曹澤鋒"],["林晏慈","劉雅昀","陳可凡","蔡宜真"],["劉力嘉","楊語喬","林冠志","葉奕嫻"],["利承謙","林軒德","林信有","許睿恩"],["賴保嘉","林侑辰","葉于瑄","高木紗音"],["蔣維仁","許嘉珈","曾予函","鄭丞佑"],["邱圓真","張文馨","孫梓瑜","鐘炫鈞"],["楊宇涵","許珮芯","王楷華","黃旺祥"],["李億晨","林崴澤","葉任翔","盧有祺"],["何吉恆","林智謙","葉佳佑","陳俊浩"],["陳品均","陳思瑾","林麗如","李婷婷"],["張喻凱","李美美","邱俞臻","鍾祥豪"],["蔡明磬","卓恆宇","陳雨欣","江冠蓁"]]
+};
+CFG.gd=[["選", "工作分析與工作規範", [["工作說明書 JD", "職務識別、工作目的、至少 5 項主要職責、匯報及協作關係。"], ["工作規範 JS", "列出知識、技能、能力與其他特質（KSAO），區分必要與加分條件。"], ["任職條件", "界定預期年資、經驗與管理責任，區分到職即需具備與可於到職後培養。"]], "提交 JD＋JS。職責使用「行動動詞＋工作成果」，條件須與工作相關。", ["fit"]], ["選", "人事規劃與招募策略", [["人力需求", "說明預計招募人數、補人原因及期望報到時間。"], ["招募金字塔", "由報到人數回推 Offer、面試、初篩與履歷數，附轉換率假設（每間公司應不同）及計算。"], ["管道與資源", "比較至少 2 種適合該職務的管道，規劃刊登、推薦或校園招募等成本。"]], "提交招募流程＋管道比較＋預算。檢查人數、時程及職級是否合理。", []], ["選", "測驗與甄選工具", [["工作抽樣", "設計 15～30 分鐘實作，附作答材料、操作指示、評分項目與標準。"], ["情境判斷測驗 SJT", "依職務需要設計 2 題工作情境，交代選項、建議答案及判斷依據。"], ["背景查核", "視職務需要規劃查核項目及流程，納入當事人同意與工作相關性。"]], "提交工具題本＋評分表＋KSAO 對照。提醒：未蒐集測驗與後續工作績效資料前，勿宣稱已驗證效標關聯效度。", []], ["選", "結構化面談與錄用決策", [["面談安排", "設定面談階段、委員角色、時間與各階段要確認的能力。"], ["STAR 題本", "設計至少 3 項核心職能題，包含情境、任務、行動、結果的追問。"], ["行為錨定", "提供 1／3／5 分具體回答特徵，區分經驗證據與面試官主觀印象。"], ["錄用規則", "整合測驗與面談權重，設定最低門檻、同分處理及最終錄用理由。"], ["觀測與偏誤控制", "以具體、一致、交代個人行動與成果的回答為證據；對模糊經驗一致追問；留意光環效應、第一印象、相似性偏好，委員先獨立評分再討論。"]], "尚無實際候選人時，提交決策規則；如需演示，以清楚標示的模擬回答試評。", ["intg"]], ["訓", "教育訓練與發展設計", [["設計起點", "引用第一關 KSAO，列出至少 3 項「可能仍需培養」的能力及假設理由。"], ["核心產出", "新訓、能力落差表、90 天培育計畫、及成效檢核方式。"], ["活動設計", "提供一項 15～20 分鐘活動教案：目標、材料、步驟、時間與評分規則。"], ["學習證據與工作運用", "以操作、情境演練或測驗確認掌握；預先訂定到職後 30／60／90 天的觀察方式、檢核人及達標條件。"], ["資源與備案", "列出教材、講師及工時成本。未達標時，規劃補練、回饋與再次檢核。"]], "職務、能力、教學方法及檢核標準須相互對應。所有能力落差均為入職前規劃假設，實際錄用後再調整；提交評估方法與預期標準即可，無須虛構訓練成效。", ["gap", "d90"]], ["用", "激勵與獎勵制度設計", [["任務目的", "為預計招募的職位設計報酬方案，兼顧人才吸引、工作投入與品質。"], ["理論依據", "至少用一項激勵理論，說明努力、成果與獎勵之間如何建立連結。"], ["核心產出", "薪酬組合、3～4 項獎勵指標、核發規則與三種情境試算。"], ["評分關鍵", "指標須可衡量且可控，員工看得懂規則，獎勵結果符合職務目的。"]], "固定薪資與變動獎勵分開規劃；情境試算用於檢查制度，無須蒐集或假裝持有真實員工薪資資料。", ["pay", "bonus", "risk"]], ["用／留", "績效評估與留才策略", [["任務目的", "預先設計錄用後首年的績效制度與留任支持，作為未來實施方案。"], ["績效評估", "依 JD 建立 4～5 項指標，權重合計 100%，附 1／3／5 分行為或成果標準。"], ["回饋與留才", "規劃目標確認、期中回饋及年度檢討，並預防該職位可能的離職風險。"], ["核心產出", "績效評估表、回饋流程、留才措施及追蹤指標。"]], "提交未來評估標準與情境推演，無須替尚未到職的人選評定真實績效。", ["rub", "flow", "ret"]]];
+CFG.ex={"gap": ["能力落差與學習目標", "訓練", ["能力需求", "預期入職基礎", "需培養的內容", "可觀察目標"], [["例：客戶需求診斷", "具溝通經驗，尚不熟悉產品", "需求訪談與產品情境應用", "模擬訪談完整辨識 4 項關鍵需求"], ["本組能力一", "引用 JS 入職條件", "指出差距與原因", "行為＋條件＋標準"], ["本組能力二", "引用 JS 入職條件", "指出差距與原因", "行為＋條件＋標準"], ["本組能力三", "引用 JS 入職條件", "指出差距與原因", "行為＋條件＋標準"]], "示例為教學假設。工具、權限或流程問題，另列主管及組織應提供的支持。"], "d90": ["到職後 90 天培育計畫", "訓練", ["時程", "學習與工作安排", "檢核方式", "負責人／資源"], [["1～30 天", "產品、流程與基本工具；示範觀摩及低風險練習", "知識測驗、基礎操作檢核", "導師、教材、系統練習環境"], ["31～60 天", "情境演練與實務任務；逐步增加工作責任", "工作樣本評分、主管觀察回饋", "主管、實務案例、固定回饋時間"], ["61～90 天", "獨立完成核心任務；依表現安排補強", "獨立任務驗收、與目標逐項對照", "主管驗收、後續發展安排"]], "架構範例，各組須依抽選職務改寫，並估算受訓與檢核方式。"], "pay": ["職位薪酬與獎勵方案", "激勵", ["項目", "各組設計內容", "需要提出的理由"], [["固定薪資", "預計薪資範圍與核薪條件", "參考職缺與市場資訊，標示資料日期"], ["變動獎勵", "金額基準、指標、權重；門檻、上限及核發週期", "兼顧工作成果與品質，說明員工可控制程度"], ["非金錢獎勵", "認可、學習機會、授權，或適合該工作的彈性安排", "對應目標人選需求，說明資源與提供條件"], ["公平與溝通", "核薪依據、差異說明；申覆及定期檢討方式", "避免同類工作任意差別，檢查法規及既有承諾"]], "固定薪資與變動獎勵分開規劃，未達獎勵標準不代表可任意扣減固定薪資。"], "bonus": ["獎金試算：成果、品質與合作", "激勵", [], [], ""], "risk": ["獎勵制度的風險檢核", "激勵", ["風險", "檢核重點"], [["指標失衡", "只獎勵數量可能犧牲品質。說明品質門檻及員工如何事前得知。"], ["個人與團隊", "個人績效與協作貢獻如何兼顧？管理職另考量培育與團隊成果。"], ["核發與申覆", "交代資料來源、核定角色、異常資料查核及爭議處理流程。"], ["制度測試", "以三種假設表現試算，解釋誰獲得較高獎勵，以及結果是否合理。"]], "情境試算用於檢查制度，無須蒐集或假裝持有真實員工薪資資料。"], "rub": ["績效評估表設計範例（專案管理師）", "績效", ["指標與權重", "1 分", "3 分", "5 分"], [["時程可靠度 30%", "常延誤且未預警", "依約完成，異常及時回報", "提前辨識風險，協調後如期交付"], ["交付品質 30%", "關鍵項目缺漏，反覆返工", "符合事先約定與驗收標準", "品質穩定，提出可用改善"], ["需求釐清 20%", "未確認重要需求", "確認並記錄需求與限制", "辨識衝突需求，促成共識"], ["跨部門合作 20%", "重要資訊未分享", "主動同步必要工作資訊", "促進協作，協助排除障礙"]], "教學假設。實際量化門檻、證據來源與難度應由各組具體定義。"], "flow": ["到職後首年績效管理流程", "績效", ["時間點", "預計執行事項", "紀錄與決策"], [["到職初期", "確認工作目標、衡量方式、資源及角色責任", "目標確認表、能力基準檢核"], ["30／60／90 天", "對照培育進度提供回饋，確認是否可獨立工作", "工作證據、補強安排、下一次檢核日期"], ["每季／半年", "檢視成果與工作負荷，調整資源及發展目標", "雙向回饋、目標變動理由"], ["首年結束", "依既定標準評估，由主管進行校準", "績效結果、獎勵建議、次年發展計畫"]], "評估者、頻率與校準方式須符合職務。管理職可加入團隊及部屬回饋作為資訊來源。"], "ret": ["預防性留才策略與追蹤", "留才", ["預期風險", "可提前安排的措施", "預計追蹤證據"], [["到職期待落差", "招募時提供真實工作預覽；到職確認角色與任務", "新人訪談、90 天適應情形"], ["學習或發展不足", "導師、能力里程碑；職涯與下一階段任務", "技能檢核、發展面談完成情形"], ["工作負荷與支持不足", "定期工作量檢視；主管回饋與協作機制", "工作量與支持感回饋、問題改善紀錄"], ["報酬與公平疑慮", "清楚說明核薪與獎勵規則；定期檢視市場與內部差異", "報酬理解度、申覆及改善紀錄"]], "各組至少選 2 項與該職務相關的風險，附成本、負責人與檢核時間。實際成效待錄用後驗證。"], "fit": ["不同職務需要不同制度", "職務適配", ["職務類型", "訓練與發展重點", "獎勵與績效重點"], [["儲備幹部／潛在管理職", "輪調、營運理解；逐步增加帶人任務", "學習里程碑、專案成果；管理潛能分開評估"], ["專業／非管理職", "專業工具、工作流程；跨部門協作", "交付成果、品質與協作；避免強加部屬管理指標"], ["初階／中階管理職", "團隊管理、資源分配；回饋與人才培育", "團隊成果、品質；人員培育及管理行為"]], "依工作內容確認責任。職稱含 Manager／經理，不必然代表有直接部屬。"], "intg": ["七關整合對照表", "整合", ["核心職責／KSAO", "如何選到", "如何培養", "如何獎勵／評估"], [["例：需求釐清（專案管理師）", "工作抽樣找出衝突需求；STAR 題：描述一次需求變更", "31～60 天情境演練，模擬訪談辨識 4 項關鍵需求", "績效指標「需求釐清」20%；3 分確認並記錄，5 分促成共識"], ["核心要求二", "測驗題＋面談題與評分依據", "訓練活動與驗收標準", "指標、權重與證據來源"], ["核心要求三", "測驗題＋面談題與評分依據", "訓練活動與驗收標準", "指標、權重與證據來源"]], "每組至少完成 3 列，讓同一項職務需求貫穿選、訓、用、留。範例為教學假設。"]};
+/* ===== 共用 ===== */
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RN=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=RN(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const tabs=[["home","首頁"],["intro","課程簡介"],["sched","課程進度"],["case","章末個案"],["final","期末競賽"],["draw","抽籤分組"]];
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id));try{history.replaceState(null,"","#"+id)}catch(e){}}
+tabs.forEach(([id,t])=>{const b=document.createElement("button");b.textContent=t;b.dataset.id=id;b.setAttribute("role","tab");b.onclick=()=>show(id);$("#tabs").appendChild(b)});
+$("#ttl").textContent=CFG.title+"　"+CFG.term;$("#meta").textContent=CFG.en+"｜"+CFG.teacher+"｜"+CFG.time;document.title=CFG.title+" "+CFG.term;
+/* 名單：預設用 CFG.roster，可在抽籤分組匯入覆蓋（僅存在此瀏覽器） */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let ROS;try{ROS=JSON.parse(LS.get("hrm_roster_"+CFG.term)||"null")}catch(e){ROS=null}
+if(!Array.isArray(ROS)||!ROS.length)ROS=CFG.roster.flatMap((g,i)=>g.map(n=>({g:i+1,n})));
+const groups=()=>[...new Set(ROS.map(r=>r.g).filter(g=>g>0))].sort((a,b)=>a-b);
+const members=g=>ROS.filter(r=>r.g===g).map(r=>r.n);
+/* 下一堂課 */
+const dateOf=md=>{const[m,d]=md.split("/").map(Number);return new Date(CFG.year+(m<8?1:0),m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);
+let nextW=CFG.weeks.findIndex(w=>dateOf(w[0])>=today);
+/* ===== 首頁 ===== */
+$("#s-home").innerHTML=`<div class="card"><h2>歡迎來到${esc(CFG.title)}</h2><p>${esc(CFG.goal)}</p></div>
+<div class="grid"><div class="card"><div class="mut">下一堂課</div><div class="big">${nextW<0?"學期結束":esc(CFG.weeks[nextW][0])}</div><p>${nextW<0?"":"第 "+(nextW+1)+" 週｜"+esc(CFG.weeks[nextW][1])}</p><p class="mut">${nextW<0?"":esc(CFG.weeks[nextW][2])}</p></div>
+<div class="card"><div class="mut">授課資訊</div><p>${esc(CFG.teacher)}<br>${esc(CFG.time)}<br>${esc(CFG.email)}<br>助教：${esc(CFG.ta)}</p></div>
+<div class="card"><div class="mut">快速入口</div><p><button class="btn" data-go="final">期末競賽</button> <button class="btn ghost" data-go="draw">課堂抽籤</button></p><p><a class="btn ghost" href="${CFG.form}" target="_blank" rel="noopener">學生互評表單</a></p></div></div>
+<p class="warn">AI 協助之處請清楚註明；未註明經查屬實，該報告分數 50%。</p>`;
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+/* ===== 課程簡介 ===== */
+const cols=["#0B7F7A","#2F6DB5","#B97A00","#7B5EA7","#C2546B"];
+$("#s-intro").innerHTML=`<h2>課程簡介</h2><div class="card"><h3>課程目標</h3><p>${esc(CFG.goal)}</p><h3>教材</h3><p>${esc(CFG.book)}</p><h3>授課方式</h3><ul>${CFG.method.map(m=>"<li>"+esc(m)+"</li>").join("")}</ul></div>
+<div class="card"><h3>評分比例</h3><div class="bar">${CFG.grading.map((g,i)=>`<span style="width:${g[1]}%;background:${cols[i%5]}">${g[1]}%</span>`).join("")}</div>
+<div class="tbl"><table><tbody>${CFG.grading.map((g,i)=>`<tr><td><b style="color:${cols[i%5]}">■</b> ${esc(g[0])}</td><td>${g[1]}%</td><td class="mut">${esc(g[2])}</td></tr>`).join("")}</tbody></table></div></div>
+<div class="card"><h3>課程規則與提醒</h3><ul>${CFG.rules.map(r=>"<li>"+esc(r)+"</li>").join("")}</ul></div>`;
+/* ===== 課程進度 ===== */
+$("#s-sched").innerHTML=`<h2>課程進度</h2><p class="sub">${nextW<0?"本學期課程已結束。":"標色列為下一堂課。"}</p><div class="card tbl"><table><thead><tr><th>週次</th><th>日期</th><th>內容</th><th>備註</th></tr></thead><tbody>${CFG.weeks.map((w,i)=>`<tr class="${i===nextW?"hl":""} ${w[3]||""}"><td>第 ${i+1} 週</td><td>${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</tbody></table></div>`;
+/* ===== 章末個案 ===== */
+const C=CFG.caseReq;
+$("#s-case").innerHTML=`<h2>章末個案應用（20%）</h2><p class="sub">每組分配章節之章末應用個案、本書個案，或 HR 實務個案與上週人資新聞，討論一次。</p>
+<div class="card"><h3>投影片配置（最低要求）</h3><div class="tbl"><table><tbody>${C.slides.map(s=>`<tr><td><b>${s[0]}</b></td><td>${esc(s[1])}</td></tr>`).join("")}</tbody></table></div><ul>${C.notes.map(n=>"<li>"+esc(n)+"</li>").join("")}</ul></div>
+<div class="card"><h3>上週人資新聞</h3><ul>${C.news.map(n=>"<li>"+esc(n)+"</li>").join("")}</ul></div>
+<div class="card"><h3>繳交前檢查</h3><div id="ck"></div><p class="mut" id="ckr"></p></div>`;
+const ckItems=["封面有章節／個案名稱與全部組員學號姓名","決策問題與利害關係人（1 張）","使用的 HR 概念（1 張）","建議方案與理由，列出問題與答案（1–2 張）","KPI 與風險（1 張）","背景介紹在 5 分鐘內","每位組員都有發言","最後一頁列明分工與 AI 使用方式","上課前一日 24:00 前已上傳","已備好紙本投影片"];
+$("#ck").innerHTML=ckItems.map((t,i)=>`<label style="display:block;margin:6px 0"><input type="checkbox" class="ck"> ${esc(t)}</label>`).join("");
+const upck=()=>{const a=document.querySelectorAll(".ck"),n=[...a].filter(x=>x.checked).length;$("#ckr").textContent="完成 "+n+" / "+a.length};document.querySelectorAll(".ck").forEach(x=>x.onchange=upck);upck();
+/* ===== 期末競賽 ===== */
+const sl={};let k=0;CFG.slots.forEach(s=>s[2].forEach(g=>{k++;sl[g]=[s[0],s[1],k]}));
+const tb=(h,r)=>`<div class="tbl"><table><thead><tr>${h.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr></thead><tbody>${r.map(a=>"<tr>"+a.map((x,i)=>"<td>"+(i?"":"<b>")+esc(x)+(i?"":"</b>")+"</td>").join("")+"</tr>").join("")}</tbody></table></div>`;
+const subs=[["ov","總覽"],["gt","七關詳解"],["ex","範例"],["jb","職缺與順序"],["sc","評分與互評"]];
+$("#s-final").innerHTML=`<h2>期末發表競賽：選訓用留七關挑戰</h2><div class="seg" id="fseg">${subs.map(x=>`<button class="btn ghost" data-f="${x[0]}">${x[1]}</button>`).join("")}</div><div id="fp"></div>`;
+let fcur="ov",gsel=0,esel="gap";
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>fsub(b.dataset.f));
+const chips=(arr,sel,attr)=>`<div class="seg">${arr.map(([v,t])=>`<button class="btn ghost" ${attr}="${v}" aria-pressed="${String(v)===String(sel)}">${esc(t)}</button>`).join("")}</div>`;
+function bonusHtml(){return `<p class="mut">獎金 = 目標獎金 × (成果 50% + 品質 30% + 合作 20%)</p><div class="row"><label>目標獎金</label><input type="number" id="tgt" value="5000" min="0" step="100" style="width:120px"> 元</div><div class="row"><label>成果係數</label><input type="range" id="c1" min="0" max="1.5" step="0.05" value="1"><b id="v1">1.00</b></div><div class="row"><label>品質係數</label><input type="range" id="c2" min="0" max="1.5" step="0.05" value="1"><b id="v2">1.00</b></div><div class="row"><label>合作係數</label><input type="range" id="c3" min="0" max="1.5" step="0.05" value="1"><b id="v3">1.00</b></div><div class="big" id="bonus">5,000 元</div><div class="row"><button class="btn ghost" data-p="1.2,0.6,0.8">A 高產出低品質</button><button class="btn ghost" data-p="0.9,1.1,1.2">B 中產出高合作</button><button class="btn ghost" data-p="1,1,1">C 穩定達標</button></div><p class="mut" id="bn"></p><p class="mut">假設目標獎金 5,000 元。示例為教學假設。</p>`}
+function bonusInit(){const f=()=>{const a=[1,2,3].map(i=>+$("#c"+i).value);a.forEach((v,i)=>$("#v"+(i+1)).textContent=v.toFixed(2));const w=a[0]*.5+a[1]*.3+a[2]*.2;$("#bonus").textContent=Math.round((+$("#tgt").value||0)*w).toLocaleString("en-US")+" 元";$("#bn").textContent=a[0]>1&&a[1]<.8?"高產出但低品質：獎金偏低，制度抑制「只衝量」。":a[1]>1&&a[2]>1?"品質與合作佳：獎金高於目標，符合設計目的。":"調整係數，看制度是否獎勵到想要的行為。"};["tgt","c1","c2","c3"].forEach(i=>$("#"+i).oninput=f);f();document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{b.dataset.p.split(",").forEach((v,i)=>$("#c"+(i+1)).value=v);f()})}
+function fsub(m){fcur=m;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===m));const P=$("#fp");
+if(m==="ov")P.innerHTML=`<div class="grid"><div class="card"><div class="big">15 分</div><p>每組發表上限，時間到即停止。建議 13 分鐘報告＋2 分鐘答辯。</p></div><div class="card"><div class="big">70 + 30</div><p>教師評比 70%、學生互評 30%，不能評自己所屬組別。</p></div><div class="card"><div class="big">前三名</div><p>頒發獎狀，第一名每人加碼一杯 50 嵐。</p></div></div>
+<div class="card"><h3>專案說明</h3><ul><li><b>抽選職務：</b>每組依抽選的指定職務，選定產業及真實職缺作為參考進行設計。</li><li><b>規劃對象：</b>尚未招募的人選。先界定理想入職條件，再規劃錄用後所需制度。</li><li><b>規劃時間：</b>涵蓋招募前、甄選、預計到職後 90 天，以及到職後首年。</li><li><b>資料原則：</b>參考之職缺資訊附來源與日期；AI 輔助需標註。</li></ul></div>
+<div class="card"><h3>全流程總覽：四階段、七關卡</h3>${tb(["階段","關卡","主要成果"],[["選","1 工作分析與規範","JD、JS、入職條件與績效方向"],["選","2 人事規劃與招募","需求人數、招募金字塔與管道"],["選","3 測驗與甄選工具","工作抽樣、SJT 與評分規則"],["選","4 結構化面談","STAR 題本與錄用決策規則"],["訓","5 教育訓練與發展","新人到職訓練、預期能力落差與 90 天培育計畫"],["用","6 激勵與獎勵","薪酬組合、獎勵規則與試算"],["用／留","7 績效評估與留才","評估制度、回饋流程與留任措施"]])}<p><button class="btn" data-j="gt">看七關詳解</button> <button class="btn ghost" data-j="ex">看範例</button></p></div>
+<div class="card"><h3>資料說明</h3><p class="mut">本專案為學生任務設計，範例、時程及試算均為教學假設。真實職缺、企業公開資料與薪資參考須附可追溯來源與查閱日期；錄用後依實際人選、資源與適用規範調整，不以模擬值當作真實成果。</p></div>`;
+if(m==="gt"){const g=CFG.gd[gsel];P.innerHTML=chips(CFG.gd.map((x,i)=>[i,(i+1)+" "+["工作分析","招募","測驗甄選","面談","訓練","獎勵","績效留才"][i]]),gsel,"data-g")+`<div class="card"><span class="pill">${g[0]}</span><h3 style="margin-top:6px">關卡${gsel+1}｜${esc(g[1])}</h3>${g[2].map(i=>`<p><b>${esc(i[0])}：</b>${esc(i[1])}</p>`).join("")}<p class="warn"><b>成果與提醒：</b>${esc(g[3])}</p>${g[4].length?`<p>相關範例：${g[4].map(e=>`<button class="btn ghost" data-e="${e}">${esc(CFG.ex[e][0])}</button>`).join(" ")}</p>`:""}</div>`;
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gsel=+b.dataset.g;fsub("gt")})}
+if(m==="ex"){const e=CFG.ex[esel];P.innerHTML=chips(Object.entries(CFG.ex).map(([k,v])=>[k,v[0]]),esel,"data-x")+`<div class="card"><span class="pill">${esc(e[1])}</span><h3 style="margin-top:6px">${esc(e[0])}</h3>${esel==="bonus"?bonusHtml():tb(e[2],e[3])+`<p class="mut">${esc(e[4])}</p>`}</div>`;
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{esel=b.dataset.x;fsub("ex")});if(esel==="bonus")bonusInit()}
+if(m==="jb"){let last="",h="";CFG.slots.forEach(s=>{if(s[0]!==last){h+=`<h3>${s[0]}</h3>`;last=s[0]}h+=`<p><b>${esc(s[1])}</b>：`+s[2].map(g=>`第 ${g} 組`).join("、")+"</p>"});
+P.innerHTML=`<div class="card"><h3>我的組別</h3><div class="row"><select id="myg"><option value="">請選擇</option>${CFG.jobs.map((j,i)=>`<option value="${i+1}">第 ${i+1} 組</option>`).join("")}</select></div><div id="mine"></div></div><div class="card"><h3>報告順序</h3>${h}</div><div class="card"><h3>各組職缺</h3>${tb(["組別","職位","屬性","建議產業","職能特色"],CFG.jobs.map((j,i)=>["第 "+(i+1)+" 組",...j]))}</div>`;
+$("#myg").onchange=()=>{const g=+$("#myg").value,o=$("#mine");if(!g){o.textContent="";return}const j=CFG.jobs[g-1],s=sl[g];o.innerHTML=`<div class="big" style="font-size:26px;margin-top:8px">${s?esc(s[0]+" "+s[1])+"，第 "+s[2]+" 位上台":"尚未排定"}</div><p><b>職位：</b>${esc(j[0])}（${esc(j[1])}）<br><b>建議產業：</b>${esc(j[2])}<br><b>職能特色：</b>${esc(j[3])}</p>`+(members(g).length?`<p class="mut">組員：${members(g).map(esc).join("、")}</p>`:"")}}
+if(m==="sc")P.innerHTML=`<div class="card"><h3>教師評分建議（100 分）</h3>${tb(["部分","必交成果","配分"],[["選才四關","JD／JS、招募規劃；甄選工具、STAR 與錄用規則","30"],["訓練發展","能力落差、90 天計畫；活動教案、成效檢核","20"],["激勵獎勵","薪酬組合、指標規則；三種情境試算、風險檢核","20"],["績效與留才","評估表、回饋流程、預防性留才及追蹤方案","20"],["簡報表現","來源與假設合理性、簡報順暢","10"]])}<p class="mut">評量以職務適配、可操作性與決策依據為主。</p></div>
+<div class="card"><h3>發表安排</h3><p>每組上限 15 分鐘。建議：選才 3 分、訓練 3 分、獎勵 3 分、績效留才 3 分、整合 1 分，共 13 分鐘，保留 2 分鐘答辯。簡報說明核心決策，完整工具放附件。答辯準備：方案如何適合抽選職務、資源不足時如何取捨、如何檢驗有效。</p></div>
+<div class="card"><h3>學生互評</h3><p>每位同學為其他組打 0–100 分；低於 60 或高於 95 須寫原因。請用表單填寫，系統會帶你到不含自己組別的評分頁。</p><p><a class="btn" href="${CFG.form}" target="_blank" rel="noopener">前往填寫互評表單</a></p></div>
+<div class="card"><h3>總分試算</h3><div class="row"><label>教師分數</label><input type="number" id="ts" value="85" min="0" max="100" style="width:100px"></div><div class="row"><label>互評平均</label><input type="number" id="ps" value="80" min="0" max="100" style="width:100px"></div><div class="big" id="fs">83.5 分</div><p class="mut">總分 = 教師 × 70% + 互評 × 30%</p></div>`;
+if(m==="sc"){const f=()=>{const c=v=>Math.min(100,Math.max(0,+v||0));$("#fs").textContent=(c($("#ts").value)*.7+c($("#ps").value)*.3).toFixed(1)+" 分"};$("#ts").oninput=$("#ps").oninput=f}
+document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>fsub(b.dataset.j));document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{esel=b.dataset.e;fsub("ex")})}
+fsub("ov");
+/* ===== 抽籤分組 ===== */
+$("#s-draw").innerHTML=`<h2>抽籤與分組</h2><p class="sub">依本學期名單進行課堂抽籤。以投影方式使用最合適。</p>
+<details class="card"><summary><b>修課名單（<span id="rc"></span>）</b></summary>
+<p class="mut">貼上或上傳 CSV／Excel 複製內容。格式一：每列「組別,姓名」或「組別,組員1,組員2…」；格式二：每列一個姓名（未分組，可用隨機分組）。名單只存在此瀏覽器，不會上傳。</p>
+<textarea id="rin" placeholder="1,王小明,李小華&#10;2,陳大同,林美玲"></textarea><div class="row"><input type="file" id="rf" accept=".csv,.txt"><button class="btn" id="rapply">套用名單</button><button class="btn ghost" id="rreset">還原預設</button></div><p class="mut" id="rmsg"></p></details>
+<div class="seg" id="dseg"></div><div id="dpanel"></div>`;
+const parse=t=>{const rows=t.split(/\r?\n/).map(l=>l.split(/[,\t，]/).map(x=>x.trim()).filter(Boolean)).filter(r=>r.length);if(rows.length&&/組別|group/i.test(rows[0][0]))rows.shift();const o=[];rows.forEach(r=>{if(/^\d+$/.test(r[0])&&r.length>1)r.slice(1).forEach(n=>o.push({g:+r[0],n}));else r.forEach(n=>o.push({g:0,n}))});return o};
+const rc=()=>$("#rc").textContent=ROS.length+" 人／"+groups().length+" 組";rc();
+$("#rf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#rin").value=String(r.result).replace(/^\uFEFF/,"")};r.readAsText(f)};
+$("#rapply").onclick=()=>{const o=parse($("#rin").value);if(!o.length){$("#rmsg").textContent="沒有讀到名單，請檢查格式";return}ROS=o;LS.set("hrm_roster_"+CFG.term,JSON.stringify(o));rc();$("#rmsg").textContent="已套用 "+o.length+" 人";resetDraw();mode(cur)};
+$("#rreset").onclick=()=>{LS.del("hrm_roster_"+CFG.term);ROS=CFG.roster.flatMap((g,i)=>g.map(n=>({g:i+1,n})));rc();$("#rmsg").textContent="已還原預設名單";resetDraw();mode(cur)};
+let drawnP=new Set(),drawnG=new Set(),cur="p";const resetDraw=()=>{drawnP=new Set();drawnG=new Set()};
+const modes=[["p","個人抽籤"],["g","組別抽籤"],["j","職缺配對"],["r","隨機分組"]];
+$("#dseg").innerHTML=modes.map(m=>`<button class="btn ghost" data-m="${m[0]}">${m[1]}</button>`).join("");
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mode(b.dataset.m));
+function spin(items,label,done){const st=$("#stage");let n=0;const t=setInterval(()=>{st.textContent=label(items[RN(items.length)]);if(++n>=14){clearInterval(t);done()}},70)}
+function mode(m){cur=m;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));const P=$("#dpanel");
+if(m==="p"){P.innerHTML=`<div class="card"><div class="stage" id="stage">？</div><div class="row" style="justify-content:center"><button class="btn" id="go">抽一位</button><label style="flex:none"><input type="checkbox" id="nr" checked> 不重複</label><button class="btn ghost" id="rs">重置</button></div><p class="mut" id="hist"></p></div>`;
+const hist=[];$("#go").onclick=()=>{const pool=ROS.map((r,i)=>i).filter(i=>!$("#nr").checked||!drawnP.has(i));if(!pool.length){$("#stage").textContent="全部抽完";return}const pick=pool[RN(pool.length)];$("#go").disabled=true;spin(pool,i=>ROS[i].n,()=>{drawnP.add(pick);const r=ROS[pick];$("#stage").textContent=r.n;hist.push(r.n+(r.g?"（第"+r.g+"組）":""));$("#hist").textContent="已抽："+hist.join("、")+"｜剩餘 "+(ROS.length-drawnP.size)+" 人";$("#go").disabled=false})};$("#rs").onclick=()=>{drawnP=new Set();hist.length=0;$("#hist").textContent="";$("#stage").textContent="？"}}
+if(m==="g"){const gs=groups();P.innerHTML=`<div class="card">${gs.length?`<div class="stage" id="stage">？</div><div class="row" style="justify-content:center"><button class="btn" id="go">抽一組</button><label style="flex:none"><input type="checkbox" id="nr" checked> 不重複</label><button class="btn ghost" id="rs">重置</button></div><p id="gm" style="text-align:center"></p><p class="mut" id="hist"></p>`:`<p>目前名單沒有組別資料，請在上方匯入分組名單，或使用「隨機分組」。</p>`}</div>`;
+if(gs.length){const hist=[];$("#go").onclick=()=>{const pool=gs.filter(g=>!$("#nr").checked||!drawnG.has(g));if(!pool.length){$("#stage").textContent="全部抽完";return}const pick=pool[RN(pool.length)];$("#go").disabled=true;spin(pool,g=>"第 "+g+" 組",()=>{drawnG.add(pick);$("#stage").textContent="第 "+pick+" 組";$("#gm").textContent=members(pick).join("、");hist.push(pick);$("#hist").textContent="已抽："+hist.map(g=>"第"+g+"組").join("、");$("#go").disabled=false})};$("#rs").onclick=()=>{drawnG=new Set();hist.length=0;$("#hist").textContent="";$("#gm").textContent="";$("#stage").textContent="？"}}}
+if(m==="j"){P.innerHTML=`<div class="card"><p class="mut">一行一個職缺（預設為本學期 ${CFG.jobs.length} 個職缺）。依序隨機配對給各組；職缺數須不少於組數。</p><textarea id="jl">${esc(CFG.jobs.map(j=>j[0]).join("\n"))}</textarea><div class="row"><button class="btn" id="go">隨機配對</button></div><div class="tbl" id="jr"></div></div>`;
+$("#go").onclick=()=>{const gs=groups(),js=$("#jl").value.split(/\n/).map(x=>x.trim()).filter(Boolean);if(!gs.length||js.length<gs.length){$("#jr").innerHTML=`<p class="warn">需要至少 ${gs.length||"一"} 個職缺（目前 ${js.length}），且名單須含組別。</p>`;return}const s=shuf(js);$("#jr").innerHTML=`<table><thead><tr><th>組別</th><th>職缺</th></tr></thead><tbody>${gs.map((g,i)=>`<tr><td>第 ${g} 組</td><td>${esc(s[i])}</td></tr>`).join("")}</tbody></table><p class="mut">每按一次會重新抽，請確認後再公布。</p>`}}
+if(m==="r"){P.innerHTML=`<div class="card"><p class="mut">將全部名單隨機分組。</p><div class="row"><label>每組人數</label><input type="number" id="gs" value="4" min="2" max="10" style="width:90px"><button class="btn" id="go">隨機分組</button></div><div id="rr" class="grid"></div></div>`;
+$("#go").onclick=()=>{const sz=Math.max(2,+$("#gs").value||4),names=shuf(ROS.map(r=>r.n)),n=Math.max(1,Math.round(names.length/sz)),gs=Array.from({length:n},()=>[]);names.forEach((x,i)=>gs[i%n].push(x));$("#rr").innerHTML=gs.map((g,i)=>`<div class="card"><b>第 ${i+1} 組（${g.length} 人）</b><p>${g.map(esc).join("、")}</p></div>`).join("")}}}
+mode("p");
+const first=location.hash.slice(1);show(tabs.some(t=>t[0]===first)?first:"home");
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(tabs.some(t=>t[0]===h))show(h)});
+</script></body></html>
