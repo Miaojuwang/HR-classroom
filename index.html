@@ -48,6 +48,7 @@ ul{padding-left:1.2em;margin:6px 0}
 <section id="s-case"></section>
 <section id="s-final"></section>
 <section id="s-draw"></section>
+<section id="s-party"></section>
 </main>
 <script>
 /* ===== 每學年只需修改這份設定 ===== */
@@ -72,7 +73,7 @@ CFG.ex={"gap": ["能力落差與學習目標", "訓練", ["能力需求", "預�
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const RN=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=RN(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const tabs=[["home","首頁"],["intro","課程簡介"],["sched","課程進度"],["case","章末個案"],["final","期末競賽"],["draw","抽籤分組"]];
+const tabs=[["home","首頁"],["intro","課程簡介"],["sched","課程進度"],["case","章末個案"],["final","期末競賽"],["draw","抽籤分組"],["party","團圓趣報名"]];
 function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id));try{history.replaceState(null,"","#"+id)}catch(e){}}
 tabs.forEach(([id,t])=>{const b=document.createElement("button");b.textContent=t;b.dataset.id=id;b.setAttribute("role","tab");b.onclick=()=>show(id);$("#tabs").appendChild(b)});
 $("#ttl").textContent=CFG.title+"　"+CFG.term;$("#meta").textContent=CFG.en+"｜"+CFG.teacher+"｜"+CFG.time;document.title=CFG.title+" "+CFG.term;
@@ -167,6 +168,10 @@ $("#go").onclick=()=>{const sz=Math.max(2,+$("#gs").value||4),names=shuf(ROS.map
 mode("p");
 const first=location.hash.slice(1);show(tabs.some(t=>t[0]===first)?first:"home");
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(tabs.some(t=>t[0]===h))show(h)});
-/* ===== 12/22 班級活動報名===== */
-<a href="https://claude.ai/artifact/CZjt4iL7FgQhxF3pu2D8EU" target="_blank" rel="noopener">12/22 團圓趣報名</a>
+ /* ===== 12/22 班級活動報名 ===== */
+$("#s-party").innerHTML=`<h2>🥣 12/22 班級活動｜團圓趣</h2>
+<div class="card"><p>冬至吃湯圓，大家一起團團圓圓！</p>
+<ul><li><b>對象：</b>企管二乙</li><li><b>時間：</b>12/22（冬至）16:10</li><li><b>地點：</b>商308</li><li><b>報名截止：</b>12/16（二）17:00</li></ul>
+<p><a class="btn" href="https://claude.ai/artifact/CZjt4iL7FgQhxF3pu2D8EU" target="_blank" rel="noopener">前往報名並查看即時統計</a></p>
+<p class="mut">報名頁需登入 Claude 帳號。</p></div>`;
 </script></body></html>
